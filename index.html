@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>주식회사 금강스크랩</title>
+  <meta name="description" content="자원순환의 가치를 높이는 친환경 금속·폐기물 토탈 솔루션 파트너, 주식회사 금강스크랩(KUMKANG SCRAP Co., Ltd.)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Nanum+Brush+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --navy: #0f2c4c;
+      --navy-deep: #091d33;
+      --teal: #0f6b7a;
+      --teal-light: #e6f2f4;
+      --teal-border: #b6d8de;
+      --gold: #c99535;
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --surface-alt: #edf2f5;
+      --text: #142230;
+      --text-muted: #526273;
+      --text-light: #c8d6e3;
+      --border: #d9e2ea;
+      --shadow: 0 8px 28px rgba(15, 44, 76, 0.06);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --max: 1120px;
+      --bottom-bar-h: 64px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 15px;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4, p, ul, ol { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .num {
+      font-family: "Barlow Condensed", "Pretendard", sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 62px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      text-align: left;
+      padding: 4px 0;
+    }
+
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name { font-size: 15.5px; font-weight: 800; color: var(--navy); white-space: nowrap; }
+    .brand-en { font-size: 10px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; white-space: nowrap; }
+
+    .desktop-nav { display: none; align-items: center; gap: 6px; }
+    .nav-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--navy); }
+    .nav-btn.active { background: var(--teal-light); color: var(--teal); font-weight: 800; }
+
+    /* Desktop Dropdown */
+    .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+    .nav-dropdown-trigger { display: inline-flex; align-items: center; gap: 4px; }
+    .nav-caret { font-size: 10px; opacity: 0.7; transition: transform 0.15s; }
+    .nav-dropdown:hover .nav-caret,
+    .nav-dropdown.open .nav-caret { transform: rotate(180deg); }
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 196px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: 0 12px 28px rgba(15, 44, 76, 0.14);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition: opacity 0.15s, transform 0.15s;
+      z-index: 70;
+    }
+    .nav-dropdown::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 100%; height: 10px;
+    }
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown.open .nav-dropdown-menu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .nav-sub-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+      transition: background 0.12s, color 0.12s;
+    }
+    .nav-sub-btn:hover { background: var(--surface-alt); color: var(--navy); }
+    .nav-sub-btn.active { background: var(--teal-light); color: var(--teal); font-weight: 800; }
+
+    /* Mobile Drawer Sub-menu */
+    .drawer-sub {
+      display: grid;
+      gap: 2px;
+      margin: -2px 0 4px 12px;
+      padding-left: 12px;
+      border-left: 2px solid var(--teal-border);
+    }
+    .drawer-sub-link {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .drawer-sub-link.active { background: var(--teal-light); color: var(--teal); font-weight: 800; }
+
+    /* Sub-tab bar inside About pages */
+    .subtab-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .subtab-inner {
+      display: flex;
+      gap: 6px;
+      padding: 0 20px;
+      max-width: var(--max);
+      margin: 0 auto;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .subtab-inner::-webkit-scrollbar { display: none; }
+    @media (min-width: 860px) { .subtab-inner { padding: 0 28px; } }
+    .subtab-btn {
+      padding: 13px 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      min-height: 46px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .subtab-btn.active {
+      color: var(--navy);
+      border-bottom-color: var(--teal);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .header-cta:hover { background: var(--teal); }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      color: var(--navy);
+    }
+
+    @media (min-width: 860px) {
+      .header-inner { height: 68px; }
+      .desktop-nav { display: flex; }
+      .menu-toggle { display: none; }
+      .container { padding: 0 28px; }
+    }
+
+    /* Mobile Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 29, 51, 0.48);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(300px, 84vw);
+      background: #fff;
+      z-index: 90;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 18px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: -8px 0 32px rgba(9, 29, 51, 0.16);
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .drawer-head strong { font-size: 16px; color: var(--navy); }
+    .drawer-close { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; color: var(--text-muted); }
+
+    .drawer-nav { display: grid; gap: 4px; }
+    .drawer-link {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 10px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+    }
+    .drawer-link.active { background: var(--teal-light); color: var(--teal); }
+    .drawer-link span.sub { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+
+    .drawer-foot {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .drawer-foot a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 46px;
+      margin-top: 10px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    /* Views */
+    main { flex: 1; }
+    .view { display: none; animation: fadeIn 0.18s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Page Banner */
+    .page-banner {
+      background: var(--navy);
+      color: #fff;
+      padding: 34px 0 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-banner::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: var(--teal);
+    }
+    .crumb { font-size: 12.5px; color: #9ec9d3; font-weight: 600; margin-bottom: 8px; }
+    .page-banner h1 { font-size: clamp(23px, 4vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; word-break: keep-all; }
+    .page-banner p { margin-top: 8px; font-size: 14.5px; color: var(--text-light); max-width: 620px; word-break: keep-all; }
+
+    @media (min-width: 860px) { .page-banner { padding: 48px 0 42px; } }
+
+    /* Hero (Luxury Industrial Visual) */
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(105deg, rgba(9, 25, 44, 0.94) 0%, rgba(15, 44, 76, 0.80) 56%, rgba(9, 29, 51, 0.56) 100%),
+        url("hero-bg.jpg") center / cover no-repeat;
+      color: #fff;
+      overflow: hidden;
+      padding: 64px 0 60px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold) 0%, rgba(201, 149, 53, 0.25) 60%, transparent 100%);
+    }
+    .hero-bg { display: none; }
+    .hero-inner { position: relative; max-width: 680px; }
+    .hero-gold-rule {
+      width: 46px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 18px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 4px;
+      border: 1px solid rgba(201, 149, 53, 0.55);
+      background: rgba(9, 29, 51, 0.5);
+      color: #f2d599;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-size: clamp(28px, 5.2vw, 48px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+    .hero-sub {
+      font-size: 15.5px;
+      color: #d6e2ee;
+      line-height: 1.7;
+      max-width: 560px;
+      word-break: keep-all;
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: #137f91; }
+    .btn-gold { background: var(--gold); color: #091d33; }
+    .btn-gold:hover { background: #d9a443; }
+    .btn-outline-light { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.34); color: #fff; }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.6); }
+
+    /* Editorial Trust Stats Band */
+    .trust-band {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .trust-cell {
+      padding: 22px 10px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .trust-cell:last-child { border-right: none; }
+    .stat-value { font-size: clamp(20px, 3.6vw, 32px); font-weight: 800; line-height: 1.1; color: var(--navy); }
+    .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 6px; word-break: keep-all; font-weight: 500; }
+
+    @media (min-width: 860px) {
+      .hero { padding: 108px 0 98px; }
+      .trust-cell { padding: 30px 20px; }
+      .stat-label { font-size: 13px; }
+    }
+
+    /* Section */
+    .section { padding: 36px 0 48px; }
+    @media (min-width: 860px) { .section { padding: 52px 0 68px; } }
+    .section-title { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 6px; letter-spacing: -0.015em; }
+    .section-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; word-break: keep-all; }
+    .stack-gap { margin-top: 28px; }
+
+    /* Home Menu Cards (Editorial Minimal) */
+    .menu-grid { display: grid; gap: 14px; }
+    @media (min-width: 720px) { .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--border); background: #fff; } }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 28px 26px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      box-shadow: none;
+      position: relative;
+      transition: background 0.15s;
+      min-height: 172px;
+    }
+    @media (min-width: 720px) {
+      .menu-card { border: none; border-right: 1px solid var(--border); padding: 34px 30px; min-height: 196px; }
+      .menu-card:last-child { border-right: none; }
+    }
+    .menu-card::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+    .menu-card:hover { background: #fbfcfd; }
+    .menu-card:hover::before { transform: scaleX(1); }
+    .menu-card-num { font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 10px; display: block; letter-spacing: 0.08em; }
+    .menu-card h3 { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 8px; letter-spacing: -0.02em; }
+    .menu-card p { font-size: 14px; color: var(--text-muted); line-height: 1.55; word-break: keep-all; }
+    .menu-card-arrow { font-size: 13px; font-weight: 700; color: var(--navy); letter-spacing: 0.02em; }
+
+    /* Preview strip on Home */
+    .home-preview-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .text-link-btn {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--teal);
+      padding: 6px 2px;
+      white-space: nowrap;
+    }
+
+    .home-call-strip {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 0;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: none;
+    }
+    @media (min-width: 720px) {
+      .home-call-strip { flex-direction: row; align-items: center; justify-content: space-between; padding: 26px 32px; }
+    }
+    .home-call-strip strong { font-size: 18px; color: var(--navy); display: block; letter-spacing: -0.015em; }
+    .home-call-strip span { font-size: 13.5px; color: var(--text-muted); }
+
+    /* Location / Dark Luxury Map Section on Home */
+    .home-map-band {
+      background: var(--navy);
+      color: #fff;
+      padding: 44px 0 48px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .home-map-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .home-map-head {
+      padding: 22px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .home-map-band { padding: 56px 0 60px; }
+      .home-map-head {
+        padding: 24px 28px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .home-map-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #f2d599;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+      display: block;
+    }
+    .home-map-head h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+    .home-map-addr {
+      font-size: 14px;
+      color: #c8d6e3;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .map-btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+    .map-btn:hover { opacity: 0.9; }
+    .map-btn.naver { background: #03c75a; color: #fff; }
+    .map-btn.kakao { background: #fee500; color: #191919; }
+    .map-frame-wrap { width: 100%; background: #133356; line-height: 0; }
+    .map-frame-wrap iframe { width: 100%; height: 280px; border: 0; display: block; }
+    .map-foot-note {
+      padding: 12px 24px;
+      font-size: 12.5px;
+      color: #b7c8da;
+      background: rgba(9, 29, 51, 0.55);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Shared */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; gap: 16px; }
+    @media (min-width: 780px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; } }
+
+    /* About */
+    .ceo-body p { margin-bottom: 12px; word-break: keep-all; }
+    .ceo-body p:last-child { margin-bottom: 0; }
+    .ceo-wide-title { margin-bottom: 16px; }
+    .ceo-wide-body p { font-size: 15.5px; line-height: 1.8; }
+    @media (min-width: 860px) {
+      .ceo-wide { padding: 36px 44px; }
+      .ceo-wide-title { font-size: 24px; margin-bottom: 20px; }
+      .ceo-wide-body p { font-size: 17px; line-height: 1.9; margin-bottom: 16px; }
+      .profile-table-wide th { width: 170px; padding: 15px 22px; font-size: 14px; }
+      .profile-table-wide td { padding: 15px 24px; font-size: 15px; }
+    }
+    .ceo-sign { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); text-align: right; font-size: 14px; color: var(--text-muted); display: flex; align-items: baseline; justify-content: flex-end; gap: 10px; }
+    .ceo-sign strong.signature {
+      font-family: "Nanum Brush Script", "Nanum Pen", cursive;
+      font-size: 38px;
+      font-weight: 400;
+      color: var(--navy);
+      line-height: 1;
+      letter-spacing: 0.08em;
+      transform: rotate(-2deg);
+      display: inline-block;
+      margin-left: 2px;
+      padding: 0 4px 2px;
+      border-bottom: 1.5px solid rgba(15, 44, 76, 0.22);
+    }
+    @media (min-width: 860px) {
+      .ceo-sign strong.signature { font-size: 46px; }
+    }
+
+    .mv-stack { display: grid; gap: 12px; }
+    .mv-box { border-radius: var(--radius); padding: 20px 22px; color: #fff; }
+    .mv-box.navy { background: var(--navy); }
+    .mv-box.teal { background: var(--teal); }
+    .mv-label { font-size: 11.5px; font-weight: 700; opacity: 0.85; margin-bottom: 6px; }
+    .mv-text { font-size: 17px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+
+    .value-row { display: grid; grid-template-columns: 122px minmax(0, 1fr); gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--surface-alt); }
+    .value-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .value-chip { display: inline-flex; justify-content: center; padding: 6px 8px; border-radius: 7px; background: var(--teal-light); color: var(--navy); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+    .value-desc { font-size: 13.5px; color: var(--text-muted); word-break: keep-all; }
+
+    .profile-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .profile-table tr { border-bottom: 1px solid var(--border); }
+    .profile-table tr:last-child { border-bottom: none; }
+    .profile-table th { width: 116px; text-align: left; padding: 13px 14px; background: var(--navy); color: #fff; font-weight: 700; font-size: 13px; vertical-align: top; }
+    .profile-table td { padding: 13px 14px; background: var(--surface); word-break: keep-all; }
+
+    .timeline { display: grid; gap: 36px; padding-left: 16px; border-left: 2px solid var(--teal-border); }
+    .tl-item { position: relative; padding-left: 14px; }
+    .tl-dot { position: absolute; left: -22px; top: 6px; width: 10px; height: 10px; border-radius: 999px; background: var(--teal); border: 2px solid #fff; box-shadow: 0 0 0 2px var(--teal-border); }
+    .tl-item.now .tl-dot { background: var(--gold); box-shadow: 0 0 0 2px #ebd097; }
+    .tl-date { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .tl-item.now .tl-date { background: var(--teal); }
+    .tl-item h4 { font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.45; margin-bottom: 4px; }
+    .tl-item p { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
+    @media (min-width: 860px) {
+      .timeline-wide { gap: 42px; }
+      .timeline-wide .tl-item h4 { font-size: 17px; margin-bottom: 6px; }
+      .timeline-wide .tl-item p { font-size: 15px; }
+      .timeline-wide .tl-date { font-size: 13px; padding: 3px 11px; margin-bottom: 10px; }
+    }
+
+    /* Purchase Items Gallery (매입품목) */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .filter-chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .items-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    }
+    @media (min-width: 1020px) {
+      .items-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .item-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+    .item-card:active { transform: scale(0.99); }
+    .item-card.hidden { display: none; }
+
+    .item-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+      overflow: hidden;
+      position: relative;
+    }
+    .item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+    .item-card:hover .item-thumb img { transform: scale(1.04); }
+
+    .item-cat {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(15, 44, 76, 0.88);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .item-info {
+      padding: 13px 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .item-info h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+    .item-info p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    /* Steps */
+    .steps { display: grid; gap: 12px; }
+    @media (min-width: 780px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px; }
+    .step-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .step-badge.navy { background: var(--navy); }
+    .step-badge.teal { background: var(--teal); }
+    .step-card h4 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+    .step-card p { font-size: 13px; color: var(--text-muted); word-break: keep-all; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 29, 51, 0.56);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      position: relative;
+    }
+    .modal-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--surface-alt);
+    }
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: rgba(9, 29, 51, 0.72);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-body { padding: 20px 22px 22px; }
+    .modal-cat { display: inline-block; padding: 3px 9px; border-radius: 6px; background: var(--teal-light); color: var(--teal); font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .modal-body h3 { font-size: 21px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .modal-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; word-break: keep-all; }
+    .modal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .modal-tag { padding: 6px 10px; border-radius: 7px; background: var(--bg); border: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--navy); }
+    .modal-note { padding: 12px 14px; border-radius: 9px; background: var(--teal-light); border: 1px solid var(--teal-border); font-size: 13px; color: var(--navy-deep); margin-bottom: 18px; word-break: keep-all; }
+    .modal-cta { width: 100%; }
+
+    /* Contact */
+    .contact-grid { display: grid; gap: 12px; }
+    @media (min-width: 780px) { .contact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow);
+    }
+    a.contact-card:hover { border-color: var(--teal); }
+    .contact-label { font-size: 12px; font-weight: 700; color: var(--teal); letter-spacing: 0.04em; }
+    .contact-value { font-size: 17px; font-weight: 800; color: var(--navy); word-break: keep-all; user-select: text; -webkit-user-select: text; }
+    .contact-hint { font-size: 12.5px; color: var(--text-muted); }
+
+    .guide-box {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .guide-box h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .guide-list { display: grid; gap: 8px; font-size: 14px; color: var(--text-muted); }
+    .guide-list li { position: relative; padding-left: 14px; word-break: keep-all; }
+    .guide-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
+
+    /* Footer */
+    .footer {
+      background: var(--navy-deep);
+      color: var(--text-light);
+      padding: 26px 0 calc(26px + var(--bottom-bar-h) + env(safe-area-inset-bottom));
+      font-size: 13px;
+    }
+    @media (min-width: 860px) { .footer { padding: 30px 0 calc(30px + env(safe-area-inset-bottom)); } }
+    .footer-inner { display: flex; flex-direction: column; gap: 8px; }
+    @media (min-width: 780px) { .footer-inner { flex-direction: row; justify-content: space-between; align-items: flex-end; } }
+    .footer strong { color: #fff; font-size: 15px; }
+    .footer-meta { color: #9bb0c4; font-size: 12.5px; line-height: 1.6; }
+
+    /* Mobile Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 55;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+    }
+    .bottom-btn {
+      min-height: 46px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .bottom-btn.call { background: var(--navy); color: #fff; }
+    .bottom-btn.inquiry { background: var(--teal); color: #fff; }
+    @media (min-width: 860px) { .bottom-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <button type="button" class="brand" data-go="home" aria-label="홈으로 이동">
+        <span class="brand-text">
+          <span class="brand-name">주식회사 금강스크랩</span>
+          <span class="brand-en">KUMKANG SCRAP Co., Ltd.</span>
+        </span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="주요 메뉴">
+        <button type="button" class="nav-btn" data-go="home">홈</button>
+        <div class="nav-dropdown" data-dropdown="about">
+          <button type="button" class="nav-btn nav-dropdown-trigger" data-parent="about" aria-haspopup="true" aria-expanded="false">
+            회사소개 <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <button type="button" class="nav-sub-btn" data-go="about-greeting" role="menuitem">인사말</button>
+            <button type="button" class="nav-sub-btn" data-go="about-history" role="menuitem">연혁</button>
+          </div>
+        </div>
+        <div class="nav-dropdown" data-dropdown="biz">
+          <button type="button" class="nav-btn nav-dropdown-trigger" data-parent="biz" aria-haspopup="true" aria-expanded="false">
+            사업영역 <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <button type="button" class="nav-sub-btn" data-go="biz-ferrous" role="menuitem">철스크랩(고철) 부문</button>
+            <button type="button" class="nav-sub-btn" data-go="biz-nonferrous" role="menuitem">비철금속 부문</button>
+            <button type="button" class="nav-sub-btn" data-go="biz-waste" role="menuitem">사업장폐기물 수집·운반 부문</button>
+          </div>
+        </div>
+        <button type="button" class="nav-btn" data-go="contact">협력·문의</button>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:031-357-7141" class="header-cta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          031-357-7141
+        </a>
+        <button type="button" class="menu-toggle" id="open-menu" aria-label="메뉴 열기">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="전체 메뉴">
+    <div class="drawer-head">
+      <strong>메뉴</strong>
+      <button type="button" class="drawer-close" id="close-menu" aria-label="메뉴 닫기">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <button type="button" class="drawer-link" data-go="home">홈 <span class="sub">메인</span></button>
+      <button type="button" class="drawer-link" data-go="about-greeting" data-parent="about">회사소개 <span class="sub">하위 메뉴</span></button>
+      <div class="drawer-sub">
+        <button type="button" class="drawer-sub-link" data-go="about-greeting">인사말</button>
+        <button type="button" class="drawer-sub-link" data-go="about-history">연혁</button>
+      </div>
+      <button type="button" class="drawer-link" data-go="biz-ferrous" data-parent="biz">사업영역 <span class="sub">하위 메뉴</span></button>
+      <div class="drawer-sub">
+        <button type="button" class="drawer-sub-link" data-go="biz-ferrous">철스크랩(고철) 부문</button>
+        <button type="button" class="drawer-sub-link" data-go="biz-nonferrous">비철금속 부문</button>
+        <button type="button" class="drawer-sub-link" data-go="biz-waste">사업장폐기물 수집·운반 부문</button>
+      </div>
+      <button type="button" class="drawer-link" data-go="contact">협력·문의 <span class="sub">견적·연락처</span></button>
+    </nav>
+    <div class="drawer-foot">
+      경기도 화성시 장안면 석포로 300-2<br />
+      FAX 031-357-7142 · kks03060@naver.com
+      <a href="tel:031-357-7141">전화 문의하기</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- HOME -->
+    <div class="view active" data-view="home">
+      <section class="hero">
+        <div class="container">
+          <div class="hero-inner">
+            <div class="hero-gold-rule" aria-hidden="true"></div>
+            <span class="hero-badge">경기도 화성시 장안면 · 자원순환 전문기업</span>
+            <h1 class="hero-title">자원순환의 가치를 높이는<br />친환경 금속·폐기물 파트너</h1>
+            <p class="hero-sub">고철·비철금속 도소매와 사업장폐기물 수집·운반을 한 번에. 정확한 계근과 투명한 정산, 올바로시스템 기반 법규 준수로 함께합니다.</p>
+            <div class="hero-actions">
+              <a href="tel:031-357-7141" class="btn btn-gold">전화 문의하기</a>
+              <button type="button" class="btn btn-outline-light" data-go="biz-ferrous">사업영역 보기</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="menu-grid">
+            <button type="button" class="menu-card" data-go="about-greeting">
+              <div>
+                <span class="menu-card-num num">01</span>
+                <h3>회사소개</h3>
+                <p>CEO 인사말, 기업 일반현황 및 주요 연혁</p>
+              </div>
+              <span class="menu-card-arrow">자세히 보기 →</span>
+            </button>
+            <button type="button" class="menu-card" data-go="biz-ferrous">
+              <div>
+                <span class="menu-card-num num">02</span>
+                <h3>사업영역</h3>
+                <p>철스크랩(고철) · 비철금속 · 사업장폐기물 수집·운반</p>
+              </div>
+              <span class="menu-card-arrow">자세히 보기 →</span>
+            </button>
+            <button type="button" class="menu-card" data-go="contact">
+              <div>
+                <span class="menu-card-num num">03</span>
+                <h3>협력·문의</h3>
+                <p>매입 견적, 정기·긴급 수거, 협력업체 거래 문의 안내</p>
+              </div>
+              <span class="menu-card-arrow">문의 안내 →</span>
+            </button>
+          </div>
+
+          <div class="home-call-strip">
+            <div>
+              <strong>매입 단가·수거 배차 상담</strong>
+              <span>경기도 화성시 장안면 석포로 300-2 · FAX 031-357-7142</span>
+            </div>
+            <a href="tel:031-357-7141" class="btn btn-primary">031-357-7141 연결</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-map-band" id="location" aria-label="오시는 길">
+        <div class="container">
+          <div class="home-map-card">
+            <div class="home-map-head">
+              <div>
+                <span class="home-map-eyebrow num">LOCATION</span>
+                <h2>오시는 길</h2>
+                <p class="home-map-addr">경기도 화성시 장안면 석포로 300-2 (주식회사 금강스크랩)</p>
+              </div>
+              <div class="map-btn-row">
+                <a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EC%9E%A5%EC%95%88%EB%A9%B4%20%EC%84%9D%ED%8F%AC%EB%A1%9C%20300-2" target="_blank" rel="noopener noreferrer" class="map-btn naver">네이버 지도 열기</a>
+                <a href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EC%9E%A5%EC%95%88%EB%A9%B4%20%EC%84%9D%ED%8F%AC%EB%A1%9C%20300-2" target="_blank" rel="noopener noreferrer" class="map-btn kakao">카카오맵 열기</a>
+              </div>
+            </div>
+            <div class="map-frame-wrap">
+              <iframe src="https://maps.google.com/maps?q=37.143268,126.831165&amp;z=16&amp;output=embed&amp;hl=ko" title="주식회사 금강스크랩 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+            <div class="map-foot-note">상단 <strong>네이버 지도 열기</strong> 또는 <strong>카카오맵 열기</strong> 버튼으로 길찾기를 바로 이용하실 수 있습니다.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ABOUT 1: 인사말 -->
+    <div class="view" data-view="about-greeting">
+      <div class="page-banner">
+        <div class="container">
+          <div class="crumb">홈 &gt; 회사소개 &gt; 인사말</div>
+          <h1>인사말</h1>
+          <p>정확한 계근과 투명한 정산, 철저한 법규 준수로 신뢰받는 자원순환 파트너가 되겠습니다.</p>
+        </div>
+      </div>
+      <div class="subtab-bar">
+        <div class="subtab-inner">
+          <button type="button" class="subtab-btn active" data-go="about-greeting">인사말</button>
+          <button type="button" class="subtab-btn" data-go="about-history">연혁</button>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div style="display:grid; gap:24px;">
+            <div class="card ceo-wide" style="border-top: 4px solid var(--navy);">
+              <h2 class="section-title ceo-wide-title">CEO 인사말</h2>
+              <div class="ceo-body ceo-wide-body">
+                <p>안녕하십니까. 주식회사 금강스크랩을 찾아주셔서 감사합니다.</p>
+                <p>당사는 경기도 화성시 장안면을 거점으로 고철·비철금속의 체계적인 매입·선별·유통과 사업장폐기물 수집·운반 서비스를 제공하는 자원순환 전문 기업입니다.</p>
+                <p>급변하는 산업 환경 속에서 정확한 계근과 투명한 정산, 철저한 법규 준수(올바로시스템 기반 전산 관리)를 원칙으로 고객사의 원가 절감과 친환경 ESG 경영 실현에 기여하고 있습니다.</p>
+                <p>앞으로도 지속적인 경영혁신과 안전 관리를 통해 고객과 함께 성장하는 든든한 산업 파트너가 되겠습니다.</p>
+              </div>
+              <div class="ceo-sign"><span>주식회사 금강스크랩 대표이사</span><strong class="signature">조성필</strong></div>
+            </div>
+
+            <div class="card" style="padding:0; overflow:hidden;">
+              <table class="profile-table profile-table-wide">
+                <tbody>
+                  <tr><th>기업명</th><td><strong>주식회사 금강스크랩</strong></td></tr>
+                  <tr><th>대표이사</th><td>조성필</td></tr>
+                  <tr><th>설립연월일</th><td>2014년 09월 24일</td></tr>
+                  <tr><th>사업장 소재지</th><td>경기도 화성시 장안면 석포로 300-2</td></tr>
+                  <tr><th>주요 업종</th><td>고철·비철금속 도소매업 · 사업장폐기물 수집·운반업</td></tr>
+                  <tr><th>주요 인허가</th><td>사업장폐기물 수집·운반업 허가 · 올바로시스템(Allbaro) 등록 사업장</td></tr>
+                  <tr><th>연락처</th><td>TEL 031-357-7141 / FAX 031-357-7142 · E-mail kks03060@naver.com</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ABOUT 2: 연혁 -->
+    <div class="view" data-view="about-history">
+      <div class="page-banner">
+        <div class="container">
+          <div class="crumb">홈 &gt; 회사소개 &gt; 연혁</div>
+          <h1>주요 연혁</h1>
+          <p>2014년 법인 전환 이후 지속적인 설비 확충과 인허가 취득으로 안정적인 성장 기반을 구축했습니다.</p>
+        </div>
+      </div>
+      <div class="subtab-bar">
+        <div class="subtab-inner">
+          <button type="button" class="subtab-btn" data-go="about-greeting">인사말</button>
+          <button type="button" class="subtab-btn active" data-go="about-history">연혁</button>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="card ceo-wide" style="border-top: 4px solid var(--navy);">
+            <h2 class="section-title ceo-wide-title">주요 연혁</h2>
+            <div class="timeline timeline-wide">
+              <div class="tl-item">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <span class="tl-date num">2009.03</span>
+                <h4>화성시 비봉면 개인사업자 금강스크랩 설립 (부지 1,000㎡)</h4>
+              </div>
+              <div class="tl-item">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <span class="tl-date num">2009.04</span>
+                <h4>고철 도소매업 사업 시작</h4>
+                <p>특장 차량(집게차) 도입</p>
+              </div>
+              <div class="tl-item">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <span class="tl-date num">2014.09</span>
+                <h4>주식회사 금강스크랩 법인 전환</h4>
+                <p>개인사업자에서 법인 전환을 통한 경영 체계 확립</p>
+              </div>
+              <div class="tl-item">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <span class="tl-date num">2014.10</span>
+                <h4>화성시 장안면 사업장 확장 이전 및 설비 구축 (부지 2,000㎡)</h4>
+                <p>계근·선별 설비 완비 및 지역 거점 기반 마련</p>
+              </div>
+              <div class="tl-item">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <span class="tl-date num">2021.11</span>
+                <h4>사업장 폐기물 수집운반 사업부 출범</h4>
+              </div>
+              <div class="tl-item">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <span class="tl-date num">2021.12</span>
+                <h4>사업장 폐기물 수집운반업 허가 취득</h4>
+                <p>특장 차량(집게차) 추가 도입 및 인허가 사업 영역 확장</p>
+              </div>
+              <div class="tl-item">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <span class="tl-date num">2022.01</span>
+                <h4>주요 제조·건설 거래처 공급망 구축</h4>
+                <p>경기 남부권 우량 배출처·납품처 다수 확보</p>
+              </div>
+              <div class="tl-item now">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <span class="tl-date num">2026. 현재</span>
+                <h4>전산 기반 매입·매출 및 배차 고도화</h4>
+                <p>데이터 중심 재고·배차 관리 및 경영혁신 추진</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BIZ 1: 철스크랩(고철) 부문 -->
+    <div class="view" data-view="biz-ferrous">
+      <div class="page-banner">
+        <div class="container">
+          <div class="crumb">홈 &gt; 사업영역 &gt; 철스크랩(고철) 부문</div>
+          <h1>철스크랩(고철) 부문</h1>
+          <p>제조공장 및 건설현장 발생 철스크랩류를 품목별·등급별로 정밀 선별해 안정적으로 매입·공급합니다.</p>
+        </div>
+      </div>
+      <div class="subtab-bar">
+        <div class="subtab-inner">
+          <button type="button" class="subtab-btn active" data-go="biz-ferrous">철스크랩(고철) 부문</button>
+          <button type="button" class="subtab-btn" data-go="biz-nonferrous">비철금속 부문</button>
+          <button type="button" class="subtab-btn" data-go="biz-waste">사업장폐기물 수집·운반 부문</button>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="items-grid" id="ferrous-grid"></div>
+
+          <div class="card stack-gap" style="background:var(--teal-light); border:1px solid var(--teal-border); box-shadow:none;">
+            <strong style="color:var(--teal); font-size:13.5px; display:block; margin-bottom:4px;">핵심 경쟁력</strong>
+            <p style="font-size:14.5px; color:var(--navy-deep); word-break:keep-all;">품목별·등급별 정밀 선별 및 불순물 제거를 통해 제강사 및 주물업체 요구 규격에 맞춘 고품질 원료를 안정적으로 납품합니다. 각 품목 카드를 누르시면 세부 취급 항목을 확인하실 수 있습니다.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BIZ 2: 비철금속 부문 -->
+    <div class="view" data-view="biz-nonferrous">
+      <div class="page-banner">
+        <div class="container">
+          <div class="crumb">홈 &gt; 사업영역 &gt; 비철금속 부문</div>
+          <h1>비철금속 부문</h1>
+          <p>LME(런던금속거래소) 및 국내 실시간 시세를 반영해 구리·알루미늄·STS·특수합금을 투명하게 매입합니다.</p>
+        </div>
+      </div>
+      <div class="subtab-bar">
+        <div class="subtab-inner">
+          <button type="button" class="subtab-btn" data-go="biz-ferrous">철스크랩(고철) 부문</button>
+          <button type="button" class="subtab-btn active" data-go="biz-nonferrous">비철금속 부문</button>
+          <button type="button" class="subtab-btn" data-go="biz-waste">사업장폐기물 수집·운반 부문</button>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="items-grid" id="nonferrous-grid"></div>
+
+          <div class="card stack-gap" style="background:var(--teal-light); border:1px solid var(--teal-border); box-shadow:none;">
+            <strong style="color:var(--teal); font-size:13.5px; display:block; margin-bottom:4px;">핵심 경쟁력</strong>
+            <p style="font-size:14.5px; color:var(--navy-deep); word-break:keep-all;">LME 및 국내 실시간 시세를 반영한 투명·합리적 단가 산정과 고순도 등급 분류 역량을 보유하고 있습니다. 각 품목 카드를 누르시면 세부 취급 항목을 확인하실 수 있습니다.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BIZ 3: 사업장폐기물 수집·운반 부문 -->
+    <div class="view" data-view="biz-waste">
+      <div class="page-banner">
+        <div class="container">
+          <div class="crumb">홈 &gt; 사업영역 &gt; 사업장폐기물 수집·운반 부문</div>
+          <h1>사업장폐기물 수집·운반 부문</h1>
+          <p>전문 장비와 인력을 투입해 배출 사업장의 폐기물을 적법하고 안전하게 처리하는 원스톱 서비스를 제공합니다.</p>
+        </div>
+      </div>
+      <div class="subtab-bar">
+        <div class="subtab-inner">
+          <button type="button" class="subtab-btn" data-go="biz-ferrous">철스크랩(고철) 부문</button>
+          <button type="button" class="subtab-btn" data-go="biz-nonferrous">비철금속 부문</button>
+          <button type="button" class="subtab-btn active" data-go="biz-waste">사업장폐기물 수집·운반 부문</button>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">표준 수집·운반 프로세스</h2>
+          <p class="section-sub">현장 진단부터 올바로 전산 처리·세금계산서 정산까지 4단계 원스톱으로 진행합니다.</p>
+          <div class="steps">
+            <div class="step-card">
+              <span class="step-badge navy">STEP 01</span>
+              <h4>현장 진단 및 견적</h4>
+              <p>배출 품목과 발생 주기를 파악하고 현장 진입 여건을 분석해 맞춤형 차량 배차를 제안합니다.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-badge teal">STEP 02</span>
+              <h4>적기 배차 및 상차</h4>
+              <p>5톤 집게차 등 특장차를 투입하고 현장 안전 수칙을 준수하며 신속·정확하게 상차합니다.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-badge navy">STEP 03</span>
+              <h4>계근 및 인계서 처리</h4>
+              <p>공인 전자식 계근대로 정밀 계량 후 올바로시스템(Allbaro)에 실시간 인계·인수 내역을 등록합니다.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-badge teal">STEP 04</span>
+              <h4>투명한 정산 완료</h4>
+              <p>계근 전표 및 증빙 자료를 제공하고 매입자 납부 특례 등 적법한 세금계산서를 발행합니다.</p>
+            </div>
+          </div>
+
+          <div class="grid-2 stack-gap">
+            <div class="card" style="border-left:4px solid var(--navy);">
+              <h3 style="font-size:16px; color:var(--navy); margin-bottom:6px;">유연하고 신속한 맞춤형 배차 시스템</h3>
+              <p style="font-size:14px; color:var(--text-muted); word-break:keep-all;">고정 거래처를 위한 정기 수거 일정 관리는 물론, 공장 라인 정리·설비 교체 등 돌발 물량 발생 시 긴급(스팟) 수거까지 즉각 대응하여 현장 적체를 방지합니다.</p>
+            </div>
+            <div class="card" style="border-left:4px solid var(--teal);">
+              <h3 style="font-size:16px; color:var(--navy); margin-bottom:6px;">법규 준수 및 행정 리스크 제로화</h3>
+              <p style="font-size:14px; color:var(--text-muted); word-break:keep-all;">폐기물관리법 및 환경법규를 철저히 준수하며, 올바로시스템(전자민원포털) 전산 처리와 적법한 세무 증빙을 완비하여 배출업체의 행정적 리스크를 원천 차단합니다.</p>
+            </div>
+          </div>
+
+          <div class="card stack-gap" style="padding:0; overflow:hidden;">
+            <div class="grid-2" style="gap:0; align-items:center;">
+              <div style="background:var(--surface-alt); height:220px;">
+                <img src="machinery.jpg" alt="불용장비·설비 해체물 수집·운반" style="width:100%; height:100%; object-fit:cover; display:block;" />
+              </div>
+              <div style="padding:22px 24px;">
+                <h3 style="font-size:17px; color:var(--navy); margin-bottom:6px;">불용장비·설비 해체물 일괄 정리</h3>
+                <p style="font-size:14px; color:var(--text-muted); margin-bottom:14px; word-break:keep-all;">공장 이전·라인 교체로 발생하는 산업기계, 배관자재, 장기재고까지 현장 진단 후 특장 차량 배차와 철거·상차·계근을 한 번에 지원합니다.</p>
+                <a href="tel:031-357-7141" class="btn btn-primary" style="min-height:42px; font-size:14px;">수거·배차 상담 (031-357-7141)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONTACT (협력·문의) -->
+    <div class="view" data-view="contact">
+      <div class="page-banner">
+        <div class="container">
+          <div class="crumb">홈 &gt; 협력·문의</div>
+          <h1>협력업체·견적 문의</h1>
+          <p>고철·비철금속 매입 견적, 사업장폐기물 정기·긴급 수거, 협력 거래 문의를 편하게 남겨 주세요.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="contact-grid">
+            <a href="tel:031-357-7141" class="contact-card">
+              <span class="contact-label">TEL · 대표전화</span>
+              <span class="contact-value num">031-357-7141</span>
+              <span class="contact-hint">FAX 031-357-7142 · 누르면 전화 연결</span>
+            </a>
+
+            <div class="contact-card">
+              <span class="contact-label">E-MAIL · 이메일</span>
+              <span class="contact-value" style="font-size:16px;">kks03060@naver.com</span>
+              <span class="contact-hint">길게 눌러 이메일 주소 복사</span>
+            </div>
+
+            <div class="contact-card">
+              <span class="contact-label">ADDRESS · 사업장</span>
+              <span class="contact-value" style="font-size:15.5px;">경기도 화성시 장안면 석포로 300-2</span>
+              <span class="contact-hint">길게 눌러 주소 복사</span>
+            </div>
+          </div>
+
+          <div class="guide-box">
+            <h3>빠른 상담을 위해 알려주시면 좋은 내용</h3>
+            <ul class="guide-list">
+              <li><strong>배출·거래 품목</strong> — 고철(생철·중량철 등), 비철(동·알루미늄·STS 등), 폐전선·특수합금 종류</li>
+              <li><strong>대략적인 물량 및 주기</strong> — 단발(긴급) 수거 여부 또는 정기 수거 주기</li>
+              <li><strong>현장 위치 및 차량 진입 여건</strong> — 지역명과 특장 차량(집게차 등) 진입 가능 여부</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>주식회사 금강스크랩</strong>
+        <div class="footer-meta">
+          대표이사 조성필 · 경기도 화성시 장안면 석포로 300-2<br />
+          TEL 031-357-7141 · FAX 031-357-7142 · kks03060@naver.com
+        </div>
+      </div>
+      <div class="footer-meta">© 2026 KUMKANG SCRAP Co., Ltd. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <div class="bottom-bar" role="region" aria-label="빠른 상담">
+    <a href="tel:031-357-7141" class="bottom-btn call">전화 상담</a>
+    <button type="button" class="bottom-btn inquiry" data-go="contact">협력·견적 문의</button>
+  </div>
+
+  <!-- Item Detail Modal -->
+  <div class="modal-backdrop" id="item-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button type="button" class="modal-close" id="modal-close" aria-label="닫기">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+      <img src="" alt="" class="modal-img" id="modal-img" />
+      <div class="modal-body">
+        <span class="modal-cat" id="modal-cat"></span>
+        <h3 id="modal-title"></h3>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="modal-tags" id="modal-tags"></div>
+        <div class="modal-note" id="modal-note"></div>
+        <a href="tel:031-357-7141" class="btn btn-primary modal-cta">전화 견적 문의 (031-357-7141)</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ITEMS = [
+        {
+          id: "ferrous",
+          cat: "ferrous",
+          catLabel: "고철",
+          title: "고철 스크랩",
+          summary: "생철 · 중량철 · 경량철 · 선반설",
+          img: "ferrous.jpg",
+          desc: "제조공장 및 건설현장에서 발생하는 철스크랩류를 품목별·등급별로 정밀 선별해 제강사·주물업체 규격에 맞게 매입합니다.",
+          tags: ["생철", "중량철", "H빔·철근", "경량철", "선반설(분철)", "프레스 타발품"],
+          note: "품목·불순물 혼입 여부·물량 및 당일 시세에 따라 매입 단가가 달라집니다. 현장 수거 배차도 가능합니다."
+        },
+        {
+          id: "copper",
+          cat: "nonferrous",
+          catLabel: "비철금속",
+          title: "구리 (Copper) 스크랩",
+          summary: "상동 · 파동 · 동파이프 · 동선",
+          img: "copper.jpg",
+          desc: "순도가 높은 상동·파동부터 각종 동파이프, 산업용 동부품까지 실시간 LME·국내 시세를 반영해 투명하게 매입합니다.",
+          tags: ["상동", "파동", "동파이프", "동버스바", "에나멜동", "동가공 스크랩"],
+          note: "피복·납땜·이물질 분리 여부에 따라 등급과 단가가 산정됩니다."
+        },
+        {
+          id: "cable",
+          cat: "nonferrous",
+          catLabel: "비철금속",
+          title: "폐전선 스크랩",
+          summary: "피복전선 · 동케이블 · 통신선",
+          img: "cable.jpg",
+          desc: "공장 설비 교체, 전기 공사, 철거 현장에서 나오는 각종 폐전선과 산업용 케이블을 일괄 매입합니다.",
+          tags: ["전력 케이블", "피복 동선", "CV선", "통신선", "하네스", "알루미늄 전선"],
+          note: "전선 굵기와 구리 함유율에 따라 정확한 계근 후 매입 단가를 안내해 드립니다."
+        },
+        {
+          id: "brass",
+          cat: "nonferrous",
+          catLabel: "비철금속",
+          title: "황동·청동·신주 스크랩",
+          summary: "신주 · 황동 밸브 · 청동 · 구리합금",
+          img: "brass.jpg",
+          desc: "가공업체 및 설비 현장에서 발생하는 황동(신주), 청동, 각종 구리합금 부품을 정밀 분류해 매입합니다.",
+          tags: ["신주(황동)", "신주 분철", "밸브·피팅", "청동(포금)", "구리합금", "수도계량기·부속"],
+          note: "철 볼트·고무·플라스틱 부착 여부에 따라 검수 후 단가가 확정됩니다."
+        },
+        {
+          id: "aluminum",
+          cat: "nonferrous",
+          catLabel: "비철금속",
+          title: "알루미늄 (AL) 스크랩",
+          summary: "압출재 · 주물 · 샷시 · 가공 스크랩",
+          img: "aluminum.jpg",
+          desc: "건축용 샷시·압출재부터 자동차·기계 주물 및 CNC 가공 스크랩까지 고순도 등급별로 매입합니다.",
+          tags: ["압출재", "샷시(창호)", "알루미늄 주물", "6061·5052", "휠·판재", "알루미늄 칩"],
+          note: "합금 종류와 페인트·단열재·철 부속 제거 여부가 단가 산정 기준이 됩니다."
+        },
+        {
+          id: "stainless",
+          cat: "nonferrous",
+          catLabel: "비철금속",
+          title: "스테인리스 (STS) 스크랩",
+          summary: "STS 304 · 316 · 산업용 파이프",
+          img: "stainless.jpg",
+          desc: "화학·식품·기계 설비에서 나오는 스테인리스 스크랩을 304, 316 등 강종별로 정확하게 판별해 매입합니다.",
+          tags: ["STS 304", "STS 316", "STS 파이프", "판재·코일", "주방·탱크류", "STS 선반설"],
+          note: "자성 테스트 및 성분 확인을 통해 강종을 정확히 구분해 정산합니다."
+        },
+        {
+          id: "alloy",
+          cat: "special",
+          catLabel: "특수·설비",
+          title: "특수합금·폐초경",
+          summary: "폐초경 · 니켈 · 몰리브덴 · 텅스텐",
+          img: "alloy.jpg",
+          desc: "절삭공구(엔드밀·인서트) 폐초경과 니켈, 몰리브덴, 인코넬 등 고부가 특수금속류를 시세 기준으로 매입합니다.",
+          tags: ["폐초경 인서트", "엔드밀·드릴", "니켈", "몰리브덴", "인코넬", "초경 슬러지"],
+          note: "품목과 성분 함량에 따라 별도 시세를 적용합니다. 소량·대량 모두 상담 가능합니다."
+        },
+        {
+          id: "machinery",
+          cat: "special",
+          catLabel: "특수·설비",
+          title: "불용장비·설비 해체물",
+          summary: "산업기계 · 배관자재 · 장기재고",
+          img: "machinery.jpg",
+          desc: "공장 이전·라인 교체로 발생하는 불용장비, 설비 해체물, 배관자재 및 장기재고를 일괄 정리·매입합니다.",
+          tags: ["산업기계", "설비 해체물", "배관자재", "모터·변압기", "장기재고", "공장 정리"],
+          note: "현장 방문 진단 후 특장 차량 배차와 철거·상차·계근까지 한 번에 지원합니다."
+        }
+      ];
+
+      const FERROUS_ITEMS = [
+        {
+          id: "saengcheol",
+          catLabel: "고철",
+          title: "생철",
+          summary: "제조공장 가공 스크랩 · 프레스 타발품",
+          img: "saengcheol.jpg",
+          desc: "제조공장 프레스·절단 공정에서 발생하는 깨끗한 신재 철스크랩(생철)을 정밀 선별해 제강사·주물업체 규격에 맞게 매입합니다.",
+          tags: ["생철 A·B", "프레스 타발품", "철판 자투리", "코일 잔재", "자동차 부품 스크랩"],
+          note: "유분·페인트·이물질 혼입 여부 및 물량에 따라 당일 시세 기준으로 단가를 산정합니다."
+        },
+        {
+          id: "heavy-steel",
+          catLabel: "고철",
+          title: "중량철",
+          summary: "H빔 · 철근 · 산업기계 · 설비 해체물",
+          img: "ferrous.jpg",
+          desc: "건설현장·공장 철거에서 발생하는 H빔, 철근, 두꺼운 철판 및 대형 설비 해체물을 등급별로 정확하게 매입합니다.",
+          tags: ["H빔·형강", "철근", "두꺼운 철판", "산업기계", "설비 해체물", "금형·지그"],
+          note: "두께·규격 절단 여부와 현장 상차 여건에 따라 5톤 집게차 등 배차 및 매입 조건을 안내해 드립니다."
+        },
+        {
+          id: "light-steel",
+          catLabel: "고철",
+          title: "경량철",
+          summary: "일반 산업·생활계 경량 철스크랩류",
+          img: "light-steel.jpg",
+          desc: "각종 사업장과 현장에서 배출되는 얇은 철판, 경량 프레임, 브래킷 등 경량 철스크랩을 신속하게 수거·매입합니다.",
+          tags: ["얇은 철판", "경량 프레임", "철제 선반·앵글", "드럼·캔류", "잡철·부자재"],
+          note: "비금속 이물질(플라스틱·고무·나무) 분리 상태에 따라 정확한 계근 후 정산합니다."
+        },
+        {
+          id: "turnings",
+          catLabel: "고철",
+          title: "선반설 (분철)",
+          summary: "절삭 가공 공정 발생 철분 · 선반 부산물",
+          img: "turnings.jpg",
+          desc: "CNC·MCT 등 금속 절삭 가공 공정에서 발생하는 선반설(분철)·철분 부산물을 정기 또는 긴급 배차로 수거·매입합니다.",
+          tags: ["선반설", "CNC 칩", "철분·분철", "압축 분철", "연삭 부산물"],
+          note: "절삭유 함유량 및 타 금속(스테인리스·알루미늄) 혼합 여부에 따라 등급이 결정됩니다."
+        }
+      ];
+
+      function renderItemCards(containerId, list) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        list.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "item-card";
+          btn.innerHTML =
+            '<div class="item-thumb">' +
+              '<img src="' + item.img + '" alt="' + item.title + '" loading="lazy" />' +
+              '<span class="item-cat">' + item.catLabel + '</span>' +
+            '</div>' +
+            '<div class="item-info">' +
+              '<h3>' + item.title + '</h3>' +
+              '<p>' + item.summary + '</p>' +
+            '</div>';
+          btn.addEventListener("click", () => openModal(item));
+          container.appendChild(btn);
+        });
+      }
+
+      renderItemCards("ferrous-grid", FERROUS_ITEMS);
+      renderItemCards("nonferrous-grid", ITEMS.filter((it) => it.cat === "nonferrous" || it.id === "alloy"));
+
+      // Modal
+      const modal = document.getElementById("item-modal");
+      const mImg = document.getElementById("modal-img");
+      const mCat = document.getElementById("modal-cat");
+      const mTitle = document.getElementById("modal-title");
+      const mDesc = document.getElementById("modal-desc");
+      const mTags = document.getElementById("modal-tags");
+      const mNote = document.getElementById("modal-note");
+
+      function openModal(item) {
+        mImg.src = item.img;
+        mImg.alt = item.title;
+        mCat.textContent = item.catLabel;
+        mTitle.textContent = item.title;
+        mDesc.textContent = item.desc;
+        mTags.innerHTML = "";
+        item.tags.forEach((t) => {
+          const span = document.createElement("span");
+          span.className = "modal-tag";
+          span.textContent = t;
+          mTags.appendChild(span);
+        });
+        mNote.textContent = item.note;
+        modal.classList.add("open");
+      }
+
+      document.getElementById("modal-close").addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+      // SPA Navigation
+      const views = document.querySelectorAll(".view");
+      const navButtons = document.querySelectorAll("[data-go]");
+      const drawer = document.getElementById("drawer");
+      const backdrop = document.getElementById("drawer-backdrop");
+      const dropdowns = document.querySelectorAll(".nav-dropdown");
+      const validViews = new Set([
+        "home",
+        "about-greeting",
+        "about-history",
+        "biz-ferrous",
+        "biz-nonferrous",
+        "biz-waste",
+        "contact"
+      ]);
+
+      function setDrawer(open) {
+        drawer.classList.toggle("open", open);
+        backdrop.classList.toggle("open", open);
+      }
+
+      function closeDropdowns() {
+        dropdowns.forEach((dd) => {
+          dd.classList.remove("open");
+          const t = dd.querySelector(".nav-dropdown-trigger");
+          if (t) t.setAttribute("aria-expanded", "false");
+        });
+      }
+
+      function normalizeView(viewId) {
+        if (viewId === "about") return "about-greeting";
+        if (viewId === "items" || viewId === "business") return "biz-ferrous";
+        return validViews.has(viewId) ? viewId : "home";
+      }
+
+      function go(viewId, updateHash) {
+        const target = normalizeView(viewId);
+        const parentGroup = target.startsWith("about-") ? "about" : target.startsWith("biz-") ? "biz" : "";
+        views.forEach((v) => v.classList.toggle("active", v.dataset.view === target));
+        document.querySelectorAll(".nav-btn, .nav-sub-btn, .drawer-link, .drawer-sub-link, .subtab-btn").forEach((b) => {
+          if (b.dataset.parent) {
+            b.classList.toggle("active", b.dataset.parent === parentGroup);
+          } else {
+            b.classList.toggle("active", b.dataset.go === target);
+          }
+        });
+        closeDropdowns();
+        setDrawer(false);
+        modal.classList.remove("open");
+        if (updateHash && location.hash !== "#" + target) {
+          history.replaceState(null, "", "#" + target);
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      dropdowns.forEach((dd) => {
+        const trigger = dd.querySelector(".nav-dropdown-trigger");
+        if (!trigger) return;
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !dd.classList.contains("open");
+          closeDropdowns();
+          dd.classList.toggle("open", willOpen);
+          trigger.setAttribute("aria-expanded", String(willOpen));
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".nav-dropdown")) closeDropdowns();
+      });
+
+      navButtons.forEach((btn) => btn.addEventListener("click", () => go(btn.dataset.go, true)));
+      document.getElementById("open-menu").addEventListener("click", () => setDrawer(true));
+      document.getElementById("close-menu").addEventListener("click", () => setDrawer(false));
+      backdrop.addEventListener("click", () => setDrawer(false));
+
+      window.addEventListener("hashchange", () => {
+        const h = location.hash.replace("#", "");
+        go(h, false);
+      });
+
+      const initial = location.hash.replace("#", "");
+      go(initial || "home", false);
+    })();
+  </script>
+</body>
+</html>
