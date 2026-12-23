@@ -423,6 +423,10 @@
       margin-bottom: 28px;
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 480px) {
+      .hero-actions { gap: 8px; }
+      .hero-actions .btn { flex: 1 1 0; padding: 0 10px; font-size: 14px; white-space: nowrap; }
+    }
 
     .btn {
       display: inline-flex;
@@ -1024,8 +1028,9 @@
             <h1 class="hero-title">자원순환의 가치를 높이는<br />친환경 금속·폐기물 파트너</h1>
             <p class="hero-sub">고철·비철금속 도소매와 사업장폐기물 수집·운반을 한 번에. 정확한 계근과 투명한 정산, 올바로시스템 기반 법규 준수로 함께합니다.</p>
             <div class="hero-actions">
-              <a href="tel:031-357-7141" class="btn btn-gold">전화 문의하기</a>
-              <button type="button" class="btn btn-outline-light" data-go="biz-ferrous">사업영역 보기</button>
+              <button type="button" class="btn btn-gold" data-go="about-greeting">회사소개</button>
+              <button type="button" class="btn btn-outline-light" data-go="biz-ferrous">사업영역</button>
+              <button type="button" class="btn btn-outline-light" data-go="contact">협력·문의</button>
             </div>
           </div>
         </div>
