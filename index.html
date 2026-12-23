@@ -424,8 +424,8 @@
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
     @media (max-width: 480px) {
-      .hero-actions { gap: 8px; }
-      .hero-actions .btn { flex: 1 1 0; padding: 0 10px; font-size: 14px; white-space: nowrap; }
+      .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .hero-actions .btn { padding: 0 10px; font-size: 14px; white-space: nowrap; }
     }
 
     .btn {
@@ -481,7 +481,8 @@
 
     /* Home Menu Cards (Editorial Minimal) */
     .menu-grid { display: grid; gap: 14px; }
-    @media (min-width: 720px) { .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--border); background: #fff; } }
+    @media (min-width: 720px) { .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1px solid var(--border); background: #fff; } }
+    @media (min-width: 980px) { .menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     .menu-card {
       background: var(--surface);
@@ -1080,6 +1081,7 @@
             <div class="hero-actions">
               <button type="button" class="btn btn-outline-light" data-go="about-greeting">회사소개</button>
               <button type="button" class="btn btn-outline-light" data-go="biz-ferrous">사업영역</button>
+              <button type="button" class="btn btn-outline-light" data-go="news">회사소식</button>
               <button type="button" class="btn btn-outline-light" data-go="contact">협력·문의</button>
             </div>
           </div>
@@ -1105,9 +1107,17 @@
               </div>
               <span class="menu-card-arrow">자세히 보기 →</span>
             </button>
-            <button type="button" class="menu-card" data-go="contact">
+            <button type="button" class="menu-card" data-go="news">
               <div>
                 <span class="menu-card-num num">03</span>
+                <h3>회사소식</h3>
+                <p>주요 수상 내역 및 공지 사항</p>
+              </div>
+              <span class="menu-card-arrow">자세히 보기 →</span>
+            </button>
+            <button type="button" class="menu-card" data-go="contact">
+              <div>
+                <span class="menu-card-num num">04</span>
                 <h3>협력·문의</h3>
                 <p>매입 견적, 정기·긴급 수거, 협력업체 거래 문의 안내</p>
               </div>
