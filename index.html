@@ -868,6 +868,49 @@
     .modal-note { padding: 12px 14px; border-radius: 9px; background: var(--teal-light); border: 1px solid var(--teal-border); font-size: 13px; color: var(--navy-deep); margin-bottom: 18px; word-break: keep-all; }
     .modal-cta { width: 100%; }
 
+    /* News Board */
+    .news-board {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .news-board thead th {
+      background: #f3f5f8;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 16px 18px;
+      text-align: center;
+      border-bottom: none;
+    }
+    .news-board thead th:first-child { border-radius: 10px 0 0 10px; width: 88px; }
+    .news-board thead th:last-child { border-radius: 0 10px 10px 0; }
+    .news-board tbody td {
+      padding: 19px 18px;
+      border-bottom: 1px solid #e6ebf1;
+      font-size: 15px;
+      color: var(--text);
+      vertical-align: middle;
+      word-break: keep-all;
+    }
+    .news-board tbody td.news-no {
+      text-align: center;
+      color: var(--muted);
+      font-weight: 600;
+      width: 88px;
+    }
+    .news-board tbody td.news-title {
+      font-weight: 600;
+      color: var(--navy-deep);
+    }
+    .news-board tbody tr:hover td { background: #f9fbfd; }
+    @media (max-width: 480px) {
+      .news-board thead th,
+      .news-board tbody td { padding: 15px 12px; font-size: 14px; }
+      .news-board thead th:first-child,
+      .news-board tbody td.news-no { width: 58px; }
+    }
+
     /* Contact */
     .contact-grid { display: grid; gap: 12px; }
     @media (min-width: 780px) { .contact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -971,6 +1014,7 @@
             <button type="button" class="nav-sub-btn" data-go="biz-waste" role="menuitem">사업장폐기물 수집·운반 부문</button>
           </div>
         </div>
+        <button type="button" class="nav-btn" data-go="news">회사소식</button>
         <button type="button" class="nav-btn" data-go="contact">협력·문의</button>
       </nav>
 
@@ -1008,6 +1052,7 @@
         <button type="button" class="drawer-sub-link" data-go="biz-nonferrous">비철금속 부문</button>
         <button type="button" class="drawer-sub-link" data-go="biz-waste">사업장폐기물 수집·운반 부문</button>
       </div>
+      <button type="button" class="drawer-link" data-go="news">회사소식 <span class="sub">공지·수상</span></button>
       <button type="button" class="drawer-link" data-go="contact">협력·문의 <span class="sub">견적·연락처</span></button>
     </nav>
     <div class="drawer-foot">
@@ -1354,6 +1399,36 @@
       </section>
     </div>
 
+    <!-- NEWS (회사소식) -->
+    <div class="view" data-view="news">
+      <div class="page-banner">
+        <div class="container">
+          <div class="crumb">홈 &gt; 회사소식</div>
+          <h1>회사소식</h1>
+          <p>주식회사 금강스크랩의 주요 소식과 수상 내역을 전해드립니다.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <table class="news-board" aria-label="회사소식 목록">
+            <thead>
+              <tr>
+                <th scope="col">No.</th>
+                <th scope="col">제목</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="news-no num">1</td>
+                <td class="news-title">2026년 화성경제인포럼 화성특례시장상 수상</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
     <!-- CONTACT (협력·문의) -->
     <div class="view" data-view="contact">
       <div class="page-banner">
@@ -1637,6 +1712,7 @@
         "biz-ferrous",
         "biz-nonferrous",
         "biz-waste",
+        "news",
         "contact"
       ]);
 
